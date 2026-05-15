@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Support Assistant</title>
+  <meta name="description"
+    content="AI-powered customer support assistant. Ask any question and get instant answers grounded in official documentation." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────── -->
+    <aside class="sidebar" aria-label="Sidebar">
+
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">🤖</div>
+          <div>
+            <h1>RAG Support</h1>
+            <p>AI Customer Assistant</p>
+          </div>
+        </div>
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          Backend connected · port 8000
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">About</div>
+        <div class="sidebar-card">
+          <div class="card-title">🧠 How it works</div>
+          <div class="card-desc">
+            Ask any question. The AI searches through official support documents and crafts a precise answer using Llama
+            3.3 via Groq.
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="card-title">🔍 Retrieval-Augmented</div>
+          <div class="card-desc">
+            Answers are grounded in your documents — no hallucinations. If it's not in the docs, it says so.
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="card-title">🚨 Human Safety Net</div>
+          <div class="card-desc">
+            Low-confidence responses are flagged and escalated to a human agent automatically.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Tips for best results</div>
+        <ul class="tip-list">
+          <li>Ask specific, clear questions</li>
+          <li>Use keywords from the manual</li>
+          <li>One question at a time works best</li>
+          <li>Watch for 🚨 escalation badges</li>
+        </ul>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Tech Stack</div>
+        <div class="sidebar-card">
+          <div class="card-title">⚡ Groq · Llama 3.3</div>
+          <div class="card-desc">Near-instant LLM inference.</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="card-title">🗂️ ChromaDB · LangChain</div>
+          <div class="card-desc">Vector search + AI orchestration.</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="card-title">🚀 FastAPI · LangGraph</div>
+          <div class="card-desc">Stateful API with graph-based workflow.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>RAG Support Assistant<br />Powered by Groq + LangGraph</p>
+      </div>
+
+    </aside>
+
+    <!-- ── Main Chat ────────────────────────────────────────────── -->
+    <main class="chat-area">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <div class="avatar">🤖</div>
+          <div>
+            <h2>Support Assistant</h2>
+            <div class="subtitle">Grounded in your official documents</div>
+          </div>
+        </div>
+        <div class="chat-header-right">
+          <div class="header-badge" id="model-badge">⚡ Llama 3.3 · Groq</div>
+          <button class="clear-btn" id="clear-btn" title="Clear chat history">Clear chat</button>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages-container" id="messages" role="log" aria-live="polite">
+
+        <!-- Welcome screen (hidden once chat starts) -->
+        <div class="welcome-state" id="welcome-state">
+          <div class="w-icon">🤖</div>
+          <h2>How can I help you?</h2>
+          <p>Ask me anything from the support documentation. I'll find the right answer in seconds.</p>
+          <div class="example-chips">
+            <button class="chip" data-question="How do I reset my password?">Reset password</button>
+            <button class="chip" data-question="How do I contact support?">Contact support</button>
+            <button class="chip" data-question="What are the system requirements?">System requirements</button>
+            <button class="chip" data-question="How do I update my account details?">Update account</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Input Bar -->
+      <div class="input-bar">
+        <div class="input-wrapper">
+          <textarea id="question-input" rows="1" placeholder="Ask a question about your product..."
+            aria-label="Type your question" maxlength="500"></textarea>
+          <span class="char-counter" id="char-counter">0</span>
+        </div>
+        <button id="send-btn" title="Send message" aria-label="Send message">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+          </svg>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

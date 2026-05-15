@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary:    #0d0f1a;
+  --bg-secondary:  #131626;
+  --bg-card:       rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --border:        rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --accent:        #7c6efd;
+  --accent-light:  #a99eff;
+  --accent-glow:   rgba(124,110,253,0.35);
+  --user-bubble:   linear-gradient(135deg, #7c6efd, #5b4fcf);
+  --bot-bubble:    rgba(255,255,255,0.06);
+  --text-primary:  #f0f0f8;
+  --text-secondary:#9a9ab8;
+  --text-muted:    #5a5a7a;
+  --hitl-bg:       rgba(255,138,60,0.12);
+  --hitl-border:   rgba(255,138,60,0.4);
+  --hitl-text:     #ffb07a;
+  --success:       #4ade80;
+  --radius-sm:     8px;
+  --radius-md:     14px;
+  --radius-lg:     20px;
+  --radius-xl:     28px;
+  --shadow-glow:   0 0 32px rgba(124,110,253,0.35);
+  --sidebar-w:     280px;
+  --header-h:      64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
